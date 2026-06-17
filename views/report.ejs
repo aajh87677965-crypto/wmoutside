@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>신고하기 - WMoutside</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5f5f5;
+    font-family:Arial,sans-serif;
+}
+
+/* 헤더 */
+.header{
+    background:#c62828;
+    color:white;
+    padding:20px;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+}
+
+.sub{
+    font-size:13px;
+    margin-top:5px;
+}
+
+/* 컨테이너 */
+.container{
+    width:600px;
+    margin:40px auto;
+}
+
+/* 박스 */
+.box{
+    background:white;
+    border:1px solid #ddd;
+    padding:25px;
+}
+
+/* 제목 */
+.title{
+    font-size:22px;
+    font-weight:bold;
+    color:#c62828;
+    margin-bottom:20px;
+}
+
+/* textarea */
+textarea{
+    width:100%;
+    height:180px;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    resize:none;
+    font-size:14px;
+}
+
+/* 버튼 */
+button{
+    margin-top:15px;
+    width:100%;
+    background:#c62828;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+/* 작은 설명 */
+.info{
+    font-size:13px;
+    color:#777;
+    margin-bottom:10px;
+}
+
+.back{
+    display:inline-block;
+    margin-top:10px;
+    color:#c62828;
+    text-decoration:none;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <a href="/" style="text-decoration:none; color:white;">
+
+        <div class="logo">
+            WMoutside
+        </div>
+
+        <div class="subheader">
+            원주중학교 대표 커뮤니티
+        </div>
+
+    </a>
+
+</div>
+
+<div class="container">
+
+    <div class="box">
+
+        <div class="title">신고 작성</div>
+
+        <div class="info">
+            신고 내용은 관리자에게 전달되며 허위 신고는 제재될 수 있습니다.
+        </div>
+
+        <form method="POST" action="/report">
+
+            <input type="hidden" name="type" value="<%= type %>">
+            <input type="hidden" name="target_id" value="<%= id %>">
+
+            <textarea name="reason" placeholder="신고 내용을 입력하세요" required></textarea>
+
+            <button>신고 제출</button>
+
+        </form>
+
+        <a href="javascript:history.back()" class="back">← 뒤로가기</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

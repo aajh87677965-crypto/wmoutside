@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>공지 수정 - WMoutside</title>
+
+<style>
+body{
+    margin:0;
+    background:#f5f5f5;
+    font-family:Arial;
+}
+
+.header{
+    background:#c62828;
+    color:white;
+    padding:20px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.container{
+    width:600px;
+    margin:40px auto;
+}
+
+.box{
+    background:white;
+    padding:25px;
+    border:1px solid #ddd;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:6px;
+}
+
+textarea{
+    height:200px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    background:#c62828;
+    color:white;
+    border:none;
+    padding:12px;
+    cursor:pointer;
+}
+
+.back{
+    display:block;
+    margin-top:10px;
+    color:#c62828;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    WMoutside
+</div>
+
+<div class="container">
+
+<div class="box">
+
+    <h2>공지 수정</h2>
+
+    <form method="POST" action="/admin/notice/edit/<%= notice.id %>">
+
+        <input name="title" value="<%= notice.title %>" required>
+
+        <textarea name="content" required><%= notice.content %></textarea>
+
+        <label>
+            <input type="checkbox" name="pinned" <%= notice.is_pinned ? "checked" : "" %>>
+            고정공지
+        </label>
+
+        <button>수정</button>
+
+    </form>
+
+    <a class="back" href="/notice">← 목록으로</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

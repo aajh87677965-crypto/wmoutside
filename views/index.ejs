@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>WMoutside</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5f5f5;
+    font-family:Arial,sans-serif;
+}
+
+.top{
+    background:white;
+    border-bottom:3px solid #c62828;
+}
+
+.top-inner{
+    width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+}
+
+.logo{
+    font-size:42px;
+    font-weight:bold;
+    color:#c62828;
+}
+
+.logo-sub{
+    font-size:13px;
+    color:#777;
+}
+
+.search input{
+    width:400px;
+    height:40px;
+    border:2px solid #c62828;
+    padding-left:10px;
+}
+
+.menu{
+    background:#c62828;
+}
+
+.menu-inner{
+    width:1200px;
+    margin:auto;
+    display:flex;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+    display:block;
+    font-weight:bold;
+}
+
+.container{
+    width:1200px;
+    margin:20px auto;
+    display:flex;
+    gap:20px;
+}
+
+.left{
+    flex:1;
+    background:white;
+    padding:20px;
+}
+
+.right{
+    width:280px;
+}
+
+.login-box{
+    background:white;
+    padding:15px;
+    border:1px solid #ddd;
+}
+
+.login-btn{
+    display:block;
+    width:100%;
+    background:#c62828;
+    color:white;
+    text-decoration:none;
+    text-align:center;
+    padding:10px;
+    margin-top:10px;
+}
+
+.board-box{
+    background:white;
+    margin-top:15px;
+    padding:15px;
+    border:1px solid #ddd;
+}
+
+.board-box h3{
+    color:#c62828;
+    margin-bottom:10px;
+}
+
+.post{
+    padding:8px 0;
+    border-bottom:1px solid #eee;
+}
+
+.post:last-child{
+    border:none;
+}
+
+.post a{
+    color:black;
+    text-decoration:none;
+}
+
+</style>
+</head>
+<body>
+
+<div class="top">
+
+    <div class="top-inner">
+
+        <div>
+            <div class="logo">WMoutside</div>
+            <div class="logo-sub">
+                원주중학교 대표 커뮤니티
+            </div>
+        </div>
+
+        <div class="search">
+            <input type="text" placeholder="게시글 검색">
+        </div>
+
+    </div>
+
+</div>
+
+<div class="menu">
+    <div class="menu-inner">
+        <a href="/">홈</a>
+        <a href="/free">자유게시판</a>
+        <a href="/notice">공지사항</a>
+        <a href="#">학교급식표</a>
+        <a href="/admin?user=En_CE10">어드민 패널</a>
+    </div>
+</div>
+
+<div class="container">
+
+<div class="left">
+
+    <!-- 🔥 중요공지 -->
+    <h2 style="color:#c62828;">📌 중요 공지</h2>
+
+    <br>
+
+    <% if (notices.length > 0) { %>
+        <% notices.filter(n => n.is_pinned).slice(0,5).forEach(n => { %>
+
+            <div class="post">
+                <a href="/notice/<%= n.id %>">
+                    📌 <%= n.title %>
+                </a>
+            </div>
+
+        <% }) %>
+    <% } else { %>
+        <div class="post">공지 없음</div>
+    <% } %>
+
+    <br><br>
+
+    <!-- 🔥 인기글 -->
+    <h2 style="color:#c62828;">🔥 인기 게시글 TOP 5</h2>
+
+    <br>
+
+    <% if (posts.length > 0) { %>
+        <% posts.forEach(p => { %>
+
+            <div class="post">
+                <a href="/post/<%= p.id %>">
+                    🔥 <%= p.title %>
+                    <span style="color:#777;font-size:12px;">
+                        (조회수 <%= p.views %>)
+                    </span>
+                </a>
+            </div>
+
+        <% }) %>
+    <% } %>
+
+</div>
+
+    <div class="right">
+
+        <div class="login-box">
+
+            <% if(user){ %>
+
+                <h3><%= user.nickname %>님</h3>
+
+                <a class="login-btn" href="/logout">
+                    로그아웃
+                </a>
+
+            <% } else { %>
+
+                <h3>WMoutside Login</h3>
+
+                <a class="login-btn" href="/login">
+                    로그인
+                </a>
+
+                <a class="login-btn" href="/register">
+                    회원가입
+                </a>
+
+            <% } %>
+
+        </div>
+
+        <div class="board-box">
+
+            <h3>인기 게시판</h3>
+
+            <a href="/free" style="text-decoration:none; color:inherit;">
+    <div>자유게시판</div>
+</a>
+            <a href="/notice" style="text-decoration:none; color:inherit;">
+    <div>공지사항</div>
+</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

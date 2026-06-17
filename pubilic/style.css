@@ -1,0 +1,42 @@
+body{
+    font-family: Arial, sans-serif;
+    background:#fff;
+    margin:0;
+}
+
+.header{
+    background:#29367c;
+    color:white;
+    padding:15px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo-link{
+    font-size:32px;
+    font-weight:bold;
+    color:white;
+    text-decoration:none;
+}
+
+.board{
+    width:1200px;
+    margin:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#f3f3f3;
+    border-top:2px solid #29367c;
+    border-bottom:1px solid #ccc;
+    padding:10px;
+}
+
+td{
+    border-bottom:1px solid #eee;
+    padding:10px;
+}

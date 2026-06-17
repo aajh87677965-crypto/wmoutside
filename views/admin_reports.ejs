@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>신고 관리 - WMoutside</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5f5f5;
+    font-family:Arial,sans-serif;
+}
+
+/* 헤더 */
+.header{
+    background:#c62828;
+    color:white;
+    padding:20px;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+}
+
+.sub{
+    font-size:13px;
+    margin-top:5px;
+}
+
+/* 컨테이너 */
+.container{
+    width:1000px;
+    margin:30px auto;
+}
+
+/* 박스 */
+.box{
+    background:white;
+    border:1px solid #ddd;
+    padding:25px;
+}
+
+/* 제목 */
+.title{
+    font-size:22px;
+    font-weight:bold;
+    color:#c62828;
+    margin-bottom:20px;
+}
+
+/* 신고 카드 */
+.report-item{
+    border-bottom:1px solid #eee;
+    padding:15px 0;
+}
+
+/* 상단 정보 */
+.meta{
+    font-size:13px;
+    color:#777;
+    margin-bottom:8px;
+}
+
+/* 내용 */
+.reason{
+    background:#f9f9f9;
+    padding:10px;
+    border-radius:6px;
+    font-size:14px;
+}
+
+/* 타입 뱃지 */
+.badge{
+    display:inline-block;
+    padding:3px 8px;
+    border-radius:4px;
+    background:#c62828;
+    color:white;
+    font-size:12px;
+    margin-right:5px;
+}
+
+/* 비었을 때 */
+.empty{
+    color:#888;
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <a href="/" style="text-decoration:none; color:white;">
+
+        <div class="logo">
+            WMoutside
+        </div>
+
+        <div class="subheader">
+            원주중학교 대표 커뮤니티
+        </div>
+
+    </a>
+
+</div>
+
+<div class="container">
+
+    <div class="box">
+
+        <div class="title">신고 관리</div>
+
+        <% if (reports.length > 0) { %>
+
+            <% reports.forEach(r => { %>
+
+            <div class="report-item">
+
+                <div class="meta">
+                    <span class="badge"><%= r.type %></span>
+                    대상 ID: <%= r.target_id %>
+                </div>
+
+                <div class="meta">
+                    신고자: <%= r.reporter %>
+                </div>
+
+                <div class="reason">
+    <a href="<%= r.type === 'post' 
+        ? '/admin/post/' + r.target_id 
+        : '/admin/comment/' + r.target_id %>"
+       style="text-decoration:none; color:#333;">
+        
+        <%= r.reason %>
+
+    </a>
+</div>
+
+            </div>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <div class="empty">
+                신고가 없습니다
+            </div>
+
+        <% } %>
+
+    </div>
+
+</div>
+
+</body>
+</html>

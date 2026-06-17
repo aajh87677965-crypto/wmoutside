@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title><%= post.title %> - WMoutside</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5f5f5;
+    font-family:Arial,sans-serif;
+}
+
+.header{
+    background:#c62828;
+    color:white;
+    padding:20px;
+}
+
+.header a{
+    color:white;
+    text-decoration:none;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.container{
+    width:1200px;
+    margin:30px auto;
+}
+
+.post-box{
+    background:white;
+    border:1px solid #ddd;
+    padding:25px;
+    margin-bottom:20px;
+}
+
+.post-title{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.post-info{
+    font-size:13px;
+    color:#777;
+    padding-bottom:15px;
+    border-bottom:1px solid #eee;
+    margin-bottom:15px;
+}
+
+.post-content{
+    white-space:pre-wrap;
+    line-height:1.7;
+}
+
+.comment-box{
+    background:white;
+    border:1px solid #ddd;
+    padding:20px;
+}
+
+.comment{
+    border-bottom:1px solid #eee;
+    padding:10px 0;
+    display:flex;
+    justify-content:space-between;
+}
+
+.comment strong{
+    display:block;
+}
+
+.comment a{
+    text-decoration:none;
+    color:#c62828;
+}
+
+textarea{
+    width:100%;
+    height:100px;
+    padding:10px;
+    border:1px solid #ddd;
+    resize:none;
+    margin-top:10px;
+}
+
+button{
+    margin-top:10px;
+    background:#c62828;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ✅ 헤더는 반드시 body 안 -->
+<div class="header">
+    <a href="/">WMoutside</a>
+</div>
+
+<div class="container">
+
+    <!-- 게시글 -->
+    <div class="post-box">
+
+        <div class="post-title"><%= post.title %></div>
+
+        <div class="post-info">
+            작성자: <%= post.author %> |
+            조회수: <%= post.views || 0 %> |
+            작성일: <%= post.created_at %>
+        </div>
+
+        <div class="post-content">
+            <%= post.content %>
+        </div>
+
+    </div>
+
+    <!-- 댓글 -->
+    <div class="comment-box">
+
+        <h3>댓글</h3>
+
+        <% if (comments.length > 0) { %>
+
+            <% comments.forEach(c => { %>
+
+                <div class="comment">
+
+                    <div>
+                        <strong>
+                            <%= c.writer %>
+
+                            <% if (c.writer === "En_CE10") { %>
+                                (관리자)
+                            <% } %>
+                        </strong>
+
+                        <div><%= c.text %></div>
+                    </div>
+
+                    <a href="/report/comment/<%= c.id %>">⋯</a>
+
+                </div>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <p style="color:#888;">댓글 없음</p>
+
+        <% } %>
+
+        <!-- 댓글 작성 -->
+        <% if (user) { %>
+
+        <form method="POST" action="/post/<%= post.id %>/comment">
+
+            <textarea name="text" placeholder="댓글 작성..." required></textarea>
+
+            <button>댓글 등록</button>
+
+        </form>
+
+        <% } else { %>
+
+            <p style="color:#888;">로그인 후 댓글 작성 가능</p>
+
+        <% } %>
+
+    </div>
+
+</div>
+
+</body>
+</html>

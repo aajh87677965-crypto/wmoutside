@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>게시글 관리 - WMoutside</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+    margin:0;
+    padding:0;
+}
+
+.header{
+    background:#c62828;
+    color:white;
+    padding:20px;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+}
+
+.logo a{
+    color:white;
+    text-decoration:none;
+}
+
+.container{
+    width:900px;
+    margin:30px auto;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    border:1px solid #ddd;
+}
+
+.comment{
+    border-bottom:1px solid #eee;
+    padding:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.highlight{
+    background:#fff3cd;
+}
+
+.btn{
+    background:#c62828;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    cursor:pointer;
+    border-radius:4px;
+    font-size:12px;
+}
+
+.btn:hover{
+    opacity:0.8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <a href="/" style="text-decoration:none; color:white;">
+
+        <div class="logo">WMoutside</div>
+        <div class="subheader">원주중학교 대표 커뮤니티</div>
+
+    </a>
+
+</div>
+
+<div class="container">
+
+    <div class="box">
+
+        <h1><%= post.title %></h1>
+        <p><%= post.content %></p>
+
+        <hr>
+
+        <h3>댓글 관리</h3>
+
+        <% comments.forEach(c => { %>
+
+            <%
+                const isHighlight = (typeof highlight !== 'undefined' && highlight == c.id);
+            %>
+
+            <div class="comment <%= isHighlight ? 'highlight' : '' %>">
+
+                <div>
+                    <strong><%= c.writer %></strong><br>
+                    <%= c.text %>
+                </div>
+
+                <form method="POST" action="/admin/comment/delete/<%= c.id %>">
+                    <button class="btn">삭제</button>
+                </form>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+</body>
+</html>

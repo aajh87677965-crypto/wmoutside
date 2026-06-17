@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>공지 작성 - 관리자</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    background:#f5f5f5;
+    font-family:Arial;
+}
+
+.header{
+    background:#c62828;
+    color:white;
+    padding:20px;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+}
+
+.container{
+    width:600px;
+    margin:40px auto;
+}
+
+.box{
+    background:white;
+    padding:25px;
+    border:1px solid #ddd;
+}
+
+input,textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    margin-bottom:15px;
+}
+
+textarea{
+    height:200px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    background:#c62828;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">
+        <a href="/" style="color:white;text-decoration:none;">WMoutside</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="box">
+
+        <h2 style="color:#c62828;">공지 작성 (관리자)</h2>
+
+        <form method="POST" action="/admin/notice/write">
+
+            <input name="title" placeholder="제목" required>
+
+            <textarea name="content" placeholder="내용" required></textarea>
+
+            <label>
+                <input type="checkbox" name="pinned">
+                고정공지
+            </label>
+
+            <button>공지 등록</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

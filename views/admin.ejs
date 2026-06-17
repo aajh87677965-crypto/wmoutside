@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>관리자 패널 - WMoutside</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5f5f5;
+    font-family:Arial,sans-serif;
+}
+
+/* 상단 */
+.header{
+    background:#c62828;
+    color:white;
+    padding:20px;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+}
+
+.sub{
+    font-size:13px;
+    margin-top:5px;
+}
+
+/* 컨테이너 */
+.container{
+    width:1200px;
+    margin:30px auto;
+}
+
+/* 패널 */
+.panel-box{
+    background:white;
+    border:1px solid #ddd;
+    padding:25px;
+}
+
+/* 게시글 */
+.post-item{
+    border-bottom:1px solid #eee;
+    padding:15px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.post-title{
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* 버튼 */
+.btn{
+    background:#c62828;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    cursor:pointer;
+    border-radius:4px;
+}
+
+.btn:hover{
+    opacity:0.8;
+}
+
+/* 상단 바 */
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+a{
+    text-decoration:none;
+}
+
+.link{
+    color:#c62828;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <a href="/" style="text-decoration:none; color:white;">
+
+        <div class="logo">
+            WMoutside
+        </div>
+
+        <div class="subheader">
+            원주중학교 대표 커뮤니티
+        </div>
+
+    </a>
+
+</div>
+
+</div>
+
+<div class="container">
+
+    <div class="panel-box">
+
+        <div class="top-bar">
+
+            <h2>게시글 관리</h2>
+
+            <div>
+                <a class="link" href="/free">게시판</a>
+                |
+                <a class="link" href="/admin/panel">새로고침</a>
+                |
+                <a class="link" href="/admin/logout">로그아웃</a>
+                |
+                <a class="link" href="/admin/reports">신고관리</a>
+                |
+                <a href="/admin/notice/write" class="link">공지 작성</a>
+|
+            </div>
+
+        </div>
+
+        <% posts.forEach(post => { %>
+
+        <div class="post-item">
+
+            <div class="post-title">
+                <a href="/admin/post/<%= post.id %>" style="color:#c62828;">
+                    <%= post.title %>
+                </a>
+            </div>
+
+            <form method="POST" action="/admin/delete/<%= post.id %>">
+                <button class="btn">삭제</button>
+            </form>
+
+        </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+</body>
+</html>

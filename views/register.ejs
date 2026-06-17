@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>WMoutside 회원가입</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5f5f5;
+    font-family:Arial,sans-serif;
+}
+
+.header{
+    background:#c62828;
+    color:white;
+    padding:20px;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+}
+
+.sub{
+    font-size:13px;
+    margin-top:5px;
+}
+
+.container{
+    width:500px;
+    margin:60px auto;
+    background:white;
+    padding:30px;
+    border:1px solid #ddd;
+    border-radius:6px;
+}
+
+.title{
+    font-size:28px;
+    font-weight:bold;
+    color:#c62828;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font-size:15px;
+}
+
+input:focus{
+    outline:none;
+    border:1px solid #c62828;
+}
+
+button{
+    width:100%;
+    background:#c62828;
+    color:white;
+    border:none;
+    padding:13px;
+    border-radius:4px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#a81f1f;
+}
+
+.links{
+    text-align:center;
+    margin-top:20px;
+}
+
+.links a{
+    color:#c62828;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.home{
+    text-align:center;
+    margin-top:15px;
+}
+
+.home a{
+    color:#666;
+    text-decoration:none;
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">
+
+    <a href="/" style="text-decoration:none; color:white;">
+
+        <div class="logo">
+            WMoutside
+        </div>
+
+        <div class="subheader">
+            원주중학교 대표 커뮤니티
+        </div>
+
+    </a>
+
+</div>
+
+<div class="container">
+
+    <div class="title">
+        회원가입
+    </div>
+
+    <form action="/register" method="POST">
+
+        <div class="username-box">
+
+    <input
+    type="text"
+    id="username"
+    name="username"
+    placeholder="아이디"
+    required>
+
+    <button
+    type="button"
+    onclick="checkUsername()">
+        중복확인
+    </button>
+
+</div>
+
+<div id="checkResult"></div>
+
+        <input
+        type="password"
+        name="password"
+        placeholder="비밀번호"
+        required>
+
+        <input
+        type="text"
+        name="nickname"
+        placeholder="닉네임"
+        required>
+
+        <button type="submit">
+            회원가입
+        </button>
+
+    </form>
+
+    <div class="links">
+        <a href="/login">이미 계정이 있으신가요? 로그인</a>
+    </div>
+
+    <div class="home">
+        <a href="/">메인으로 돌아가기</a>
+    </div>
+
+</div>
+
+</body>
+</html>
