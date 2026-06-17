@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><%= post.title %> - WMoutside</title>
 
 <style>
@@ -31,8 +32,10 @@ body{
 }
 
 .container{
-    width:1200px;
+    width:100%;
+    max-width:1200px;
     margin:30px auto;
+    padding:0 15px;
 }
 
 .post-box{
@@ -46,6 +49,7 @@ body{
     font-size:28px;
     font-weight:bold;
     margin-bottom:10px;
+    word-break:break-word;
 }
 
 .post-info{
@@ -58,7 +62,36 @@ body{
 
 .post-content{
     white-space:pre-wrap;
-    line-height:1.7;
+    line-height:1.8;
+    word-break:break-word;
+}
+
+/* 추천 영역 */
+
+.vote-box{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.vote-btn{
+    text-decoration:none;
+    padding:10px 15px;
+    border-radius:5px;
+    color:white;
+    font-weight:bold;
+}
+
+.like{
+    background:#1976d2;
+}
+
+.dislike{
+    background:#c62828;
+}
+
+.reaction-btn:hover{
+    opacity:0.85;
 }
 
 .comment-box{
@@ -69,18 +102,21 @@ body{
 
 .comment{
     border-bottom:1px solid #eee;
-    padding:10px 0;
+    padding:12px 0;
     display:flex;
     justify-content:space-between;
+    gap:10px;
 }
 
 .comment strong{
     display:block;
+    margin-bottom:5px;
 }
 
 .comment a{
     text-decoration:none;
     color:#c62828;
+    font-size:20px;
 }
 
 textarea{
@@ -99,6 +135,53 @@ button{
     border:none;
     padding:10px 15px;
     cursor:pointer;
+    border-radius:4px;
+}
+
+button:hover{
+    background:#a81f1f;
+}
+
+/* 모바일 */
+
+@media(max-width:768px){
+
+    .header a{
+        font-size:24px;
+    }
+
+    .container{
+        margin:15px auto;
+        padding:0 10px;
+    }
+
+    .post-box,
+    .comment-box{
+        padding:15px;
+    }
+
+    .post-title{
+        font-size:22px;
+    }
+
+    .post-info{
+        font-size:12px;
+        line-height:1.6;
+    }
+
+    .comment{
+        flex-direction:column;
+    }
+
+    .reaction-btn{
+        width:100%;
+        text-align:center;
+    }
+
+    button{
+        width:100%;
+    }
+
 }
 
 </style>
@@ -106,7 +189,6 @@ button{
 
 <body>
 
-<!-- ✅ 헤더는 반드시 body 안 -->
 <div class="header">
     <a href="/">WMoutside</a>
 </div>
@@ -114,9 +196,12 @@ button{
 <div class="container">
 
     <!-- 게시글 -->
+
     <div class="post-box">
 
-        <div class="post-title"><%= post.title %></div>
+        <div class="post-title">
+            <%= post.title %>
+        </div>
 
         <div class="post-info">
             작성자: <%= post.author %> |
@@ -128,12 +213,31 @@ button{
             <%= post.content %>
         </div>
 
+        <!-- 개추 비추 -->
+
+        <div class="vote-box">
+
+    <a href="/post/<%= post.id %>/like" class="vote-btn like">
+        👍 개추 (<%= post.likes || 0 %>)
+    </a>
+
+    <a href="/post/<%= post.id %>/dislike" class="vote-btn dislike">
+        👎 비추 (<%= post.dislikes || 0 %>)
+    </a>
+
+</div>
+
+        </div>
+
     </div>
 
     <!-- 댓글 -->
+
     <div class="comment-box">
 
         <h3>댓글</h3>
+
+        <br>
 
         <% if (comments.length > 0) { %>
 
@@ -142,18 +246,26 @@ button{
                 <div class="comment">
 
                     <div>
+
                         <strong>
+
                             <%= c.writer %>
 
                             <% if (c.writer === "En_CE10") { %>
                                 (관리자)
                             <% } %>
+
                         </strong>
 
-                        <div><%= c.text %></div>
+                        <div>
+                            <%= c.text %>
+                        </div>
+
                     </div>
 
-                    <a href="/report/comment/<%= c.id %>">⋯</a>
+                    <a href="/report/comment/<%= c.id %>">
+                        ⋯
+                    </a>
 
                 </div>
 
@@ -161,24 +273,33 @@ button{
 
         <% } else { %>
 
-            <p style="color:#888;">댓글 없음</p>
+            <p style="color:#888;">
+                댓글 없음
+            </p>
 
         <% } %>
 
-        <!-- 댓글 작성 -->
         <% if (user) { %>
 
         <form method="POST" action="/post/<%= post.id %>/comment">
 
-            <textarea name="text" placeholder="댓글 작성..." required></textarea>
+            <textarea
+                name="text"
+                placeholder="댓글 작성..."
+                required
+            ></textarea>
 
-            <button>댓글 등록</button>
+            <button>
+                댓글 등록
+            </button>
 
         </form>
 
         <% } else { %>
 
-            <p style="color:#888;">로그인 후 댓글 작성 가능</p>
+            <p style="color:#888;">
+                로그인 후 댓글 작성 가능
+            </p>
 
         <% } %>
 

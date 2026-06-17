@@ -3,6 +3,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WMoutside 자유게시판</title>
 
 <style>
@@ -22,6 +23,9 @@ body{
     background:#c62828;
     color:white;
     padding:20px;
+}
+
+.logo{
     font-size:32px;
     font-weight:bold;
 }
@@ -33,7 +37,8 @@ body{
 }
 
 .board{
-    width:1200px;
+    width:100%;
+    max-width:1200px;
     margin:30px auto;
     background:white;
     padding:20px;
@@ -64,8 +69,13 @@ body{
     color:#c62828;
 }
 
+.table-wrap{
+    overflow-x:auto;
+}
+
 table{
     width:100%;
+    min-width:800px;
     border-collapse:collapse;
 }
 
@@ -117,6 +127,68 @@ tr:hover{
     background:#a81f1f;
 }
 
+.pagination{
+    margin-top:20px;
+    text-align:center;
+}
+
+.pagination a,
+.pagination span{
+    display:inline-block;
+    margin:0 5px;
+    padding:8px 12px;
+    border:1px solid #ddd;
+    text-decoration:none;
+    color:#333;
+    background:white;
+}
+
+.pagination .current{
+    background:#c62828;
+    color:white;
+    border-color:#c62828;
+}
+
+/* 모바일 */
+
+@media(max-width:768px){
+
+    .header{
+        padding:15px;
+    }
+
+    .logo{
+        font-size:26px;
+    }
+
+    .subheader{
+        font-size:12px;
+    }
+
+    .board{
+        margin:15px;
+        padding:15px;
+    }
+
+    .board-title{
+        font-size:20px;
+    }
+
+    .menu{
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+
+    .write-btn{
+        text-align:center;
+    }
+
+    .write-btn button{
+        width:100%;
+    }
+
+}
+
 </style>
 
 </head>
@@ -125,17 +197,19 @@ tr:hover{
 
 <div class="header">
 
-    <a href="/" style="text-decoration:none; color:white;">
+```
+<a href="/" style="text-decoration:none;color:white;">
 
-        <div class="logo">
-            WMoutside
-        </div>
+    <div class="logo">
+        WMoutside
+    </div>
 
-        <div class="subheader">
-            원주중학교 대표 커뮤니티
-        </div>
+    <div class="subheader">
+        원주중학교 대표 커뮤니티
+    </div>
 
-    </a>
+</a>
+```
 
 </div>
 
@@ -154,59 +228,80 @@ tr:hover{
     자유게시판
 </div>
 
-<table>
+<div class="table-wrap">
 
-    <tr>
-        <th width="8%">번호</th>
-        <th width="52%">제목</th>
-        <th width="15%">작성자</th>
-        <th width="10%">조회수</th>
-        <th width="10%">추천</th>
-        <th width="15%">작성일</th>
-    </tr>
+    <table>
 
-    <% posts.forEach(post => { %>
+        <tr>
+            <th width="8%">번호</th>
+            <th width="52%">제목</th>
+            <th width="15%">작성자</th>
+            <th width="10%">조회수</th>
+            <th width="10%">추천</th>
+            <th width="15%">작성일</th>
+        </tr>
 
-    <tr>
+        <% posts.forEach(post => { %>
 
-        <td>
-            <%= post.id %>
-        </td>
+        <tr>
 
-        <td class="title">
-            <a href="/post/<%= post.id %>">
-                <%= post.title %>
-            </a>
-        </td>
+            <td><%= post.id %></td>
 
-        <td>
-            <%= post.author || "익명" %>
-        </td>
+            <td class="title">
+                <a href="/post/<%= post.id %>">
+                    <%= post.title %>
+                </a>
+            </td>
 
-        <td>
-            <%= post.views || 0 %>
-        </td>
+            <td><%= post.author || "익명" %></td>
 
-        <td>
-            <%= post.likes || 0 %>
-        </td>
+            <td><%= post.views || 0 %></td>
 
-        <td>
-            <%= post.created_at ? post.created_at.substring(0,10) : "-" %>
-        </td>
+            <td><%= post.likes || 0 %></td>
 
-    </tr>
+            <td>
+                <%= post.created_at ? post.created_at.substring(0,10) : "-" %>
+            </td>
 
-    <% }) %>
+        </tr>
 
-</table>
+        <% }) %>
+
+    </table>
+
+</div>
 
 <div class="write-btn">
     <a href="/write">
         <button>글쓰기</button>
     </a>
 </div>
-```
+
+<div class="pagination">
+
+    <% if(currentPage > 1){ %>
+        <a href="/free?page=<%= currentPage - 1 %>">◀ 이전</a>
+    <% } %>
+
+    <% for(let i = 1; i <= totalPages; i++){ %>
+
+        <% if(i === currentPage){ %>
+
+            <span class="current"><%= i %></span>
+
+        <% } else { %>
+
+            <a href="/free?page=<%= i %>"><%= i %></a>
+
+        <% } %>
+
+    <% } %>
+
+    <% if(currentPage < totalPages){ %>
+        <a href="/free?page=<%= currentPage + 1 %>">다음 ▶</a>
+    <% } %>
+
+</div>
 
 </div>
 

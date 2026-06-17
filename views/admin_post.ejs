@@ -62,6 +62,17 @@ body{
     font-size:12px;
 }
 
+.btn{
+    display:inline-block;
+    background:#c62828;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    cursor:pointer;
+    border-radius:4px;
+    font-size:12px;
+}
+
 .btn:hover{
     opacity:0.8;
 }
@@ -107,9 +118,11 @@ body{
                     <%= c.text %>
                 </div>
 
-                <form method="POST" action="/admin/comment/delete/<%= c.id %>">
-                    <button class="btn">삭제</button>
-                </form>
+                <form method="POST" action="/admin/comment/delete/<%= c.id %>" style="display:inline;">
+    <button type="submit" class="btn">
+        삭제
+    </button>
+</form>
 
             </div>
 

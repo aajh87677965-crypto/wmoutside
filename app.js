@@ -66,6 +66,8 @@ CREATE TABLE IF NOT EXISTS notices (
 `);
 
 
+
+
 // ===== 기본 설정 =====
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -220,10 +222,34 @@ app.get("/", (req, res) => {
 
 // ===== 자유게시판 =====
 app.get("/free", (req, res) => {
-    db.all("SELECT * FROM posts ORDER BY id DESC", [], (err, posts) => {
-        if (err) return res.send("게시글 오류");
-        res.render("free", { posts });
-    });
+
+    const page = parseInt(req.query.page) || 1;
+    const limit = 10;
+    const offset = (page - 1) * limit;
+
+    db.get(
+        "SELECT COUNT(*) as count FROM posts",
+        (err, row) => {
+
+            const totalPages = Math.ceil(row.count / limit);
+
+            db.all(
+                "SELECT * FROM posts ORDER BY id DESC LIMIT ? OFFSET ?",
+                [limit, offset],
+                (err, posts) => {
+
+                    res.render("free", {
+                        posts,
+                        currentPage: page,
+                        totalPages
+                    });
+
+                }
+            );
+
+        }
+    );
+
 });
 
 // 신고
@@ -300,9 +326,12 @@ app.post("/admin/comment/delete/:id", isAdmin, (req, res) => {
         "DELETE FROM comments WHERE id = ?",
         [req.params.id],
         (err) => {
-            if (err) return res.send("삭제 실패");
 
-            res.redirect("back");
+            if (err) {
+                return res.send("삭제 실패");
+            }
+
+            res.redirect(req.headers.referer || "/admin");
         }
     );
 
@@ -365,15 +394,76 @@ app.get("/post/:id", (req, res) => {
             (err, comments) => {
 
                 res.render("post", {
-                    post,
-                    comments
-                });
+    post,
+    comments,
+    user:req.session.user
+});
 
             }
         );
 
     });
 
+});
+
+app.get("/post/:id/like", (req,res)=>{
+
+    if(!req.session.user){
+        return res.send("로그인 필요");
+    }
+
+    db.get(
+        "SELECT * FROM post_votes WHERE post_id=? AND username=?",
+        [req.params.id, req.session.user.username],
+        (err,row)=>{
+
+            if(row){
+                return res.send("이미 추천 또는 비추천했습니다.");
+            }
+
+            db.run(
+                "UPDATE posts SET likes = COALESCE(likes,0)+1 WHERE id=?",
+                [req.params.id]
+            );
+
+            db.run(
+                "INSERT INTO post_votes(post_id,username,vote_type) VALUES(?,?,?)",
+                [req.params.id, req.session.user.username, "like"]
+            );
+
+            res.redirect("/post/"+req.params.id);
+        }
+    );
+});
+
+app.get("/post/:id/dislike", (req,res)=>{
+
+    if(!req.session.user){
+        return res.send("로그인 필요");
+    }
+
+    db.get(
+        "SELECT * FROM post_votes WHERE post_id=? AND username=?",
+        [req.params.id, req.session.user.username],
+        (err,row)=>{
+
+            if(row){
+                return res.send("이미 추천 또는 비추천했습니다.");
+            }
+
+            db.run(
+                "UPDATE posts SET dislikes = COALESCE(dislikes,0)+1 WHERE id=?",
+                [req.params.id]
+            );
+
+            db.run(
+                "INSERT INTO post_votes(post_id,username,vote_type) VALUES(?,?,?)",
+                [req.params.id, req.session.user.username, "dislike"]
+            );
+
+            res.redirect("/post/"+req.params.id);
+        }
+    );
 });
 
 // ===== 댓글 =====
@@ -429,10 +519,11 @@ app.get("/admin/post/:id", isAdmin, (req, res) => {
             [postId],
             (err, comments) => {
 
-                res.render("admin_post", {
-                    post,
-                    comments
-                });
+                res.render("post", {
+    post,
+    comments,
+    user:req.session.user
+});
 
             }
         );
